@@ -157,17 +157,3 @@ Invoke-RestMethod -Uri "YOUR_EMAIL_WORKFLOW_URL" `
 3. Commit your changes (`git commit -m 'Add amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- Azure Logic Apps team for the excellent platform
-- Microsoft Azure documentation and samples
-- Community contributors and feedback
-
----
-
-**Powered by Azure Logic Apps** | **Created with ❤️ for demonstration purposes**
