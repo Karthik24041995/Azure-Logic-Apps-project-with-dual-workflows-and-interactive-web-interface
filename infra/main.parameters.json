@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "logicAppName": {
+      "value": "logicapp-demo-workflow"
+    },
+    "storageAccountName": {
+      "value": "stlogicappdemo2024"
+    },
+    "appServicePlanName": {
+      "value": "asp-logicapp-demo"
+    },
+    "appInsightsName": {
+      "value": "ai-logicapp-demo"
+    },
+    "location": {
+      "value": "East US"
+    },
+    "appServicePlanSku": {
+      "value": "WS1"
+    },
+    "tags": {
+      "value": {
+        "Environment": "Development",
+        "Project": "Logic-Apps-Demo",
+        "CreatedBy": "Azure-Demo",
+        "SubscriptionId": "9adde229-f7bd-48c4-9c15-13737b234917"
+      }
+    }
+  }
+}

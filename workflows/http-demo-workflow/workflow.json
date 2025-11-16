@@ -1,0 +1,96 @@
+{
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "actions": {
+      "Compose_Response_Body": {
+        "inputs": {
+          "timestamp": "@utcnow()",
+          "requestId": "@workflow().run.name",
+          "message": "Hello from Logic Apps!",
+          "inputData": "@triggerBody()",
+          "processedAt": "@utcnow()",
+          "status": "success"
+        },
+        "runAfter": {},
+        "type": "Compose"
+      },
+      "Response": {
+        "inputs": {
+          "body": "@outputs('Compose_Response_Body')",
+          "headers": {
+            "Content-Type": "application/json",
+            "X-Processed-By": "Azure Logic Apps",
+            "X-Request-Id": "@workflow().run.name"
+          },
+          "statusCode": 200
+        },
+        "kind": "Http",
+        "runAfter": {
+          "Compose_Response_Body": [
+            "Succeeded"
+          ]
+        },
+        "type": "Response"
+      },
+      "Log_Request": {
+        "inputs": {
+          "host": {
+            "connection": {
+              "name": "@parameters('$connections')['azureloganalyticsdatacollector']['connectionId']"
+            }
+          },
+          "method": "post",
+          "body": {
+            "timestamp": "@utcnow()",
+            "workflowName": "@workflow().name",
+            "runId": "@workflow().run.name",
+            "triggerType": "HTTP",
+            "requestBody": "@string(triggerBody())"
+          },
+          "path": "/api/logs"
+        },
+        "runAfter": {
+          "Response": [
+            "Succeeded"
+          ]
+        },
+        "type": "ApiConnection"
+      }
+    },
+    "contentVersion": "1.0.0.0",
+    "outputs": {},
+    "parameters": {
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "manual": {
+        "inputs": {
+          "method": "POST",
+          "schema": {
+            "properties": {
+              "data": {
+                "description": "Any data to process",
+                "type": "object"
+              },
+              "message": {
+                "description": "Message from the caller",
+                "type": "string"
+              },
+              "name": {
+                "description": "Name of the caller",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "kind": "Http",
+        "type": "Request"
+      }
+    }
+  },
+  "kind": "Stateful"
+}

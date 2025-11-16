@@ -1,0 +1,46 @@
+# Logs
+*.log
+
+# Azure deployment files
+*.azurepublish
+*.pubxml
+*.publishproj
+
+# Node modules (if any)
+node_modules/
+
+# Environment files
+.env
+local.settings.json
+
+# VS Code settings
+.vscode/
+!.vscode/extensions.json
+!.vscode/launch.json
+
+# Temporary files
+*.tmp
+*.temp
+.temp/
+.tmp/
+
+# Build outputs
+bin/
+obj/
+*.dll
+*.exe
+
+# Azure Functions local runtime
+.azure/
+
+# Zip files
+*.zip
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

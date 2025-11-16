@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Logic Apps Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Azure Logic Apps Demo</h1>
+            <p class="subtitle">Real-time integration with Azure Logic Apps</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Tab Navigation -->
+            <section class="tabs-section">
+                <div class="tabs">
+                    <button class="tab-button active" data-tab="general">📝 General Workflow</button>
+                    <button class="tab-button" data-tab="email">📧 Email Workflow</button>
+                </div>
+            </section>
+
+            <!-- General Workflow Form -->
+            <section class="form-section" id="general-tab">
+                <h2>📝 Send Data to Logic App</h2>
+                <form id="logicAppForm">
+                    <div class="form-group">
+                        <label for="day">Day of the Week</label>
+                        <select id="day" required>
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday" selected>Saturday</option>
+                            <option value="Sunday">Sunday</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="temperature">Temperature (°F)</label>
+                        <input type="number" id="temperature" value="72" min="-50" max="150" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weather">Weather Condition</label>
+                        <select id="weather" required>
+                            <option value="Sunny" selected>☀️ Sunny</option>
+                            <option value="Partly Cloudy">⛅ Partly Cloudy</option>
+                            <option value="Cloudy">☁️ Cloudy</option>
+                            <option value="Rainy">🌧️ Rainy</option>
+                            <option value="Stormy">⛈️ Stormy</option>
+                            <option value="Snowy">❄️ Snowy</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mood">Your Mood</label>
+                        <select id="mood" required>
+                            <option value="excited" selected>😄 Excited</option>
+                            <option value="happy">😊 Happy</option>
+                            <option value="neutral">😐 Neutral</option>
+                            <option value="tired">😴 Tired</option>
+                            <option value="stressed">😰 Stressed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activities">Activities (comma-separated)</label>
+                        <input type="text" id="activities" placeholder="e.g., meeting, lunch, coding" value="coding, reading, exercise">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customData">Custom JSON Data (optional)</label>
+                        <textarea id="customData" rows="3" placeholder='{"key": "value"}'></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        <span id="btnText">🚀 Send to Logic App</span>
+                        <span id="btnLoader" class="loader" style="display: none;"></span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Email Workflow Form -->
+            <section class="form-section" id="email-tab" style="display: none;">
+                <h2>📧 Send Email Notification</h2>
+                <form id="emailForm">
+                    <div class="form-group">
+                        <label for="emailTo">To Email Address</label>
+                        <input type="email" id="emailTo" placeholder="user@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailSubject">Subject</label>
+                        <input type="text" id="emailSubject" placeholder="Enter email subject" value="Test Email from Logic Apps" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailMessage">Message</label>
+                        <textarea id="emailMessage" rows="4" placeholder="Enter your message here..." required>Hello from Azure Logic Apps! This is a test email notification.</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailPriority">Priority</label>
+                        <select id="emailPriority" required>
+                            <option value="Low">🔵 Low</option>
+                            <option value="Normal" selected>🟢 Normal</option>
+                            <option value="High">🔴 High</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        <span id="emailBtnText">📧 Send Email Notification</span>
+                        <span id="emailBtnLoader" class="loader" style="display: none;"></span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Response Section -->
+            <section class="response-section">
+                <h2>📊 Response from Logic App</h2>
+                <div id="statusIndicator" class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span id="statusText">Ready to send request</span>
+                </div>
+                
+                <div id="responseContainer" class="response-container">
+                    <p class="placeholder">Submit the form to see the response...</p>
+                </div>
+
+                <div id="requestInfo" class="request-info" style="display: none;">
+                    <h3>📤 Request Sent:</h3>
+                    <pre id="requestData"></pre>
+                </div>
+            </section>
+        </div>
+
+        <!-- History Section -->
+        <section class="history-section">
+            <div class="history-header">
+                <h2>📜 Request History</h2>
+                <button id="clearHistory" class="btn-secondary">Clear History</button>
+            </div>
+            <div id="historyContainer" class="history-container">
+                <p class="placeholder">No requests yet...</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>Karthik Kanniyappan| Created with ❤️</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
